@@ -1,0 +1,5 @@
+user_option_values:
+  arima_approximation: false
+  arima_stepwise: false
+  log_transform: true
+  model_class: auto_arima

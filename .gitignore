@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# uv / virtualenv
+.venv/
+.python-version
+
+# chap-core artifacts (very large — per-eval scratch dirs can hit tens of GB)
+runs/
+
+# MLflow store (user's MLFLOW_TRACKING_URI points outside the repo anyway)
+mlruns/
+
+# Model eval outputs (binary NetCDF + auto-generated plots)
+dataset_eval_runs/
+hpo_runs/
+
+# Streamlit / Lightning
+lightning_logs/
+.streamlit/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

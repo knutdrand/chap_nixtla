@@ -1,0 +1,6 @@
+user_option_values:
+  model_class: mstl_arima
+  n_samples: 100
+  log_transform: true
+  arima_approximation: false
+  arima_stepwise: true

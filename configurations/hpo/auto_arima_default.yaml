@@ -1,0 +1,3 @@
+user_option_values:
+  log_transform: true
+  model_class: auto_arima

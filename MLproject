@@ -1,0 +1,133 @@
+name: chap_nixtla
+
+meta_data:
+  author: Knut Rand
+  author_note: >
+    Wraps the Nixtla StatsForecast family for chap. Defaults to AutoARIMA with
+    seasonal differencing; supports AutoETS, AutoTheta, AutoCES and an
+    MSTL-AutoARIMA combination via `model_class`. Models are fit on
+    log1p(disease_cases) and probabilistic samples are drawn from the
+    parametric predictive distribution.
+  author_assessed_status: yellow
+  contact_email: knutdrand@gmail.com
+  description: >
+    Nixtla / StatsForecast wrapper for chap. Designed for small, noisy,
+    highly-seasonal surveillance data. Self-forecasts seasonality and does not
+    depend on future covariates.
+  display_name: Nixtla StatsForecast
+  organization: HISP Centre, University of Oslo
+  organization_logo_url: https://landportal.org/sites/default/files/2024-03/university_of_oslo_logo.png
+  citation_info: >
+    Climate Health Analytics Platform. 2026. "Nixtla StatsForecast Model".
+    HISP Centre, University of Oslo.
+
+allow_free_additional_continuous_covariates: true
+required_covariates: []
+supported_period_type: any
+target: disease_cases
+
+user_options:
+  model_class:
+    default: auto_arima
+    title: Model class
+    type: string
+    enum: [auto_arima, auto_ets, auto_theta, auto_ces, mstl_arima, seasonal_naive, nhits, deepar]
+  n_samples:
+    default: 100
+    title: Number of probabilistic samples
+    type: integer
+  log_transform:
+    default: true
+    title: Fit on log1p(disease_cases)
+    type: boolean
+  season_length_monthly:
+    default: 12
+    title: Season length for monthly data
+    type: integer
+  season_length_weekly:
+    default: 52
+    title: Season length for weekly data
+    type: integer
+  random_seed:
+    default: 42
+    title: Random seed for sampling
+    type: integer
+  # AutoARIMA-specific
+  arima_approximation:
+    default: false
+    title: AutoARIMA approximation
+    type: boolean
+  arima_stepwise:
+    default: true
+    title: AutoARIMA stepwise search
+    type: boolean
+  # NeuralForecast-specific
+  nn_max_steps:
+    default: 300
+    title: NeuralForecast max training steps
+    type: integer
+  nn_batch_size:
+    default: 32
+    title: NeuralForecast batch size
+    type: integer
+  nn_input_size_mult:
+    default: 2
+    title: NeuralForecast input window size in seasons
+    type: integer
+  nn_distribution:
+    default: Normal
+    title: NeuralForecast output distribution
+    type: string
+    enum: [Normal, NegativeBinomial, Poisson, StudentT]
+  target_kind:
+    default: disease_cases
+    title: Target transformation
+    type: string
+    enum: [disease_cases, log_disease_cases, incidence_rate_log1p]
+  use_population:
+    default: false
+    title: Use log(population) as static exog
+    type: boolean
+  use_fourier:
+    default: false
+    title: Add Fourier seasonal features as hist_exog
+    type: boolean
+  additional_covariates:
+    default: []
+    title: Additional historical covariates
+    type: array
+    items: {type: string}
+  discretize_samples:
+    default: false
+    title: Poisson-resample expected counts for count discreteness
+    type: boolean
+  weight_decay:
+    default: 0.000001
+    title: AdamW weight decay
+    type: number
+  learning_rate:
+    default: 0.001
+    title: Learning rate
+    type: number
+  early_stop_patience_steps:
+    default: -1
+    title: Early-stopping patience (-1 disables)
+    type: integer
+
+uv_env: pyproject.toml
+
+entry_points:
+  train:
+    parameters:
+      train_data: str
+      model: str
+      model_config: str
+    command: "python main.py train {train_data} {model} {model_config}"
+  predict:
+    parameters:
+      model: str
+      historic_data: str
+      future_data: str
+      out_file: str
+      model_config: str
+    command: "python main.py predict {model} {historic_data} {future_data} {out_file} {model_config}"

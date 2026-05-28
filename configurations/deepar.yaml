@@ -1,0 +1,8 @@
+user_option_values:
+  model_class: deepar
+  n_samples: 100
+  log_transform: false
+  nn_max_steps: 300
+  nn_batch_size: 32
+  nn_input_size_mult: 2
+  nn_distribution: NegativeBinomial

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chap-nixtla"
+version = "0.1.0"
+description = "Nixtla StatsForecast wrapper as a chap-compatible MLproject"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Knut Rand", email = "knutdrand@gmail.com"}]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "statsforecast>=2.0.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "cyclopts>=2.9",
+    "xarray>=2024.0",
+    "netcdf4>=1.6",
+    "neuralforecast>=2.0",
+    "torch>=2.2",
+    "streamlit>=1.30",
+    "altair>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chap_nixtla*"]
+exclude = ["tests*", "scripts*", "configurations*"]

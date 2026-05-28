@@ -1,0 +1,4 @@
+user_option_values:
+  model_class: auto_ces
+  n_samples: 100
+  log_transform: true

@@ -1,0 +1,15 @@
+user_option_values:
+  model_class: deepar
+  n_samples: 100
+  nn_max_steps: 400
+  nn_batch_size: 32
+  nn_input_size_mult: 2
+  nn_distribution: Normal     # Normal head on log-rate target
+  # chtorch-style preprocessing
+  target_kind: incidence_rate_log1p
+  use_population: true
+  use_fourier: true
+  additional_covariates: [rainfall, mean_temperature]
+  discretize_samples: false
+  weight_decay: 0.000001
+  learning_rate: 0.001
