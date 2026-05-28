@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from chap_nixtla.paths import data_dir
 from scripts.spray_panel_regression import (
     DEFAULT_CSV,
     DEFAULT_MAX_LAG,
@@ -34,7 +35,7 @@ from scripts.spray_panel_regression import (
     lagged_names,
 )
 
-DATA_DIR = Path("/Users/knutdr/Data/CH")
+DATA_DIR = data_dir()
 TEMP_OPTIONS = ["mean_temperature", "max_temperature", "min_temperature", "dewpoint_temperature"]
 RAIN_OPTIONS = ["rainfall_chirps", "rainfall_era5", "rainfall_iri"]
 

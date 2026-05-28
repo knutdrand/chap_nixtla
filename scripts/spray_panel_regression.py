@@ -30,8 +30,9 @@ import statsmodels.api as sm
 from statsmodels.tsa.seasonal import STL
 
 from chap_nixtla.io_utils import detect_frequency, period_to_timestamp
+from chap_nixtla.paths import data_dir
 
-DEFAULT_CSV = Path("/Users/knutdr/Data/CH/chap_data_level5_with_spray.csv")
+DEFAULT_CSV = data_dir() / "chap_data_level5_with_spray.csv"
 SPRAY_COLS = ["sprayed_this_season", "sprayed_last_season", "sprayed_both"]
 DEFAULT_TEMP_COL = "mean_temperature"
 DEFAULT_RAIN_COL = "rainfall_chirps"

@@ -15,10 +15,18 @@ In prioritized order:
 
 ## Data
 
-Chap-compatible CSV datasets for this project live in `/Users/knutdr/Data/CH/`:
+Chap-compatible CSV directory is resolved via
+`chap_nixtla.paths.data_dir()`:
+
+1. `$CHAP_DATA_DIR` (env var)  — preferred for collaborators
+2. `./data` inside the repo
+3. `/Users/knutdr/Data/CH/` — local default for this machine
+
+Current local copies live at `/Users/knutdr/Data/CH/`:
 
 - `chap_LAO_admin1_monthly-3.csv`
 - `chap_VNM_admin1_monthly.csv`
+- `chap_data_level5_with_spray.csv`
 
 Use these as the `DATASET_CSV` argument to `chap eval` and `scripts/hpo.py`.
 

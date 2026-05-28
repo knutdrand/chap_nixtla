@@ -14,10 +14,11 @@ from pathlib import Path
 
 import xarray as xr
 
+from chap_nixtla.paths import data_dir
 from scripts.log_crps import log_crps_from_dataset  # type: ignore
 
 REPO = Path(__file__).resolve().parents[1]
-DATA = Path("/Users/knutdr/Data/CH")
+DATA = data_dir()
 
 DATASETS = {
     "LAO": DATA / "chap_LAO_admin1_monthly-3.csv",

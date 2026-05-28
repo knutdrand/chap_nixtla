@@ -52,6 +52,23 @@ uv venv --python 3.11
 uv sync
 ```
 
+### Point the tooling at your dataset folder
+
+All scripts and Streamlit apps resolve the chap-format CSV directory via
+`chap_nixtla.paths.data_dir()`, which looks (in order) at:
+
+1. `$CHAP_DATA_DIR` — set this to wherever you keep the CSVs:
+   ```bash
+   export CHAP_DATA_DIR=/path/to/your/chap-csvs
+   ```
+2. `./data` inside this repo (drop or symlink CSVs there).
+3. `/Users/knutdr/Data/CH` — the original author's fallback.
+
+The CSV *file names* used as defaults (`chap_LAO_admin1_monthly-3.csv`,
+`chap_VNM_admin1_monthly.csv`, `chap_data_level5_with_spray.csv`) are
+hard-coded in `scripts/eval_datasets.py` and `scripts/spray_panel_regression.py`
+— rename if your copies differ.
+
 ## Running locally
 
 ```bash

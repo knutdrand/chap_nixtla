@@ -20,8 +20,9 @@ import streamlit as st
 from statsmodels.tsa.seasonal import STL
 
 from chap_nixtla.io_utils import detect_frequency, period_to_timestamp, to_long_panel
+from chap_nixtla.paths import data_dir
 
-DEFAULT_DATA_DIR = Path("/Users/knutdr/Data/CH")
+DEFAULT_DATA_DIR = data_dir()
 SPRAY_COLS = ["sprayed_this_season", "sprayed_last_season", "sprayed_both"]
 TEMP_COLS = ["mean_temperature", "max_temperature", "min_temperature", "dewpoint_temperature"]
 
